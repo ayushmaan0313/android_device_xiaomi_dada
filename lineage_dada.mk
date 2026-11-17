@@ -40,5 +40,3 @@ BUILD_FINGERPRINT := Xiaomi/dada_eea/dada:17/CP2A.260605.016/OS4.0.7.0.XOCEUXM:u
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-# MindTheGapps
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
