@@ -12,6 +12,12 @@ PRODUCT_NO_CAMERA := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# AxionOS
+TARGET_DISABLE_EPPE := true
+AXION_CAMERA_REAR_INFO := 50,50,60
+AXION_CAMERA_FRONT_INFO := 32
+AXION_PROCESSOR := Snapdragon_8_Elite
+
 # Inherit some common Lineage stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -22,14 +28,14 @@ $(call inherit-product, device/xiaomi/dada/device.mk)
 PRODUCT_DEVICE := dada
 PRODUCT_NAME := lineage_dada
 PRODUCT_BRAND := Xiaomi
-PRODUCT_MODEL := 24129PN74C
+PRODUCT_MODEL := 24129PN74I
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_CHARACTERISTICS := nosdcard
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="dada-user 15 AQ3A.250226.002 OS3.0.6.0.WOCMIXM release-keys"
+    BuildDesc="dada_eea-user 17 CP2A.260605.016 OS4.0.7.0.XOCEUXM release-keys"
 
-BUILD_FINGERPRINT := Xiaomi/dada_global/dada:15/AQ3A.250226.002/OS3.0.6.0.WOCMIXM:user/release-keys
+BUILD_FINGERPRINT := Xiaomi/dada_eea/dada:17/CP2A.260605.016/OS4.0.7.0.XOCEUXM:user/release-keys
 
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
