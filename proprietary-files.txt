@@ -2289,11 +2289,11 @@ odm/lib64/qsn2all.bin;SYMLINK=vendor/lib64/qsn2all.bin|67ef6f049aab307fb2d7b06ac
 odm/lib64/qsn3all.bin;SYMLINK=vendor/lib64/qsn3all.bin|47e1a4d57f21525f2eb7d7513439c1497a50c4bb
 
 # IFAA - patched at extraction, so it is signed with the platform key
-# gone in OS4.0.7.0: mi_ext/product/app/IFAAService/IFAAService.apk:product/app/IFAAServiceStock/IFAAServiceStock.apk;OVERRIDES=IFAAService
+# not used on this ROM (Alipay IFAA, patches target an older APK): mi_ext/product/app/IFAAService/IFAAService.apk:product/app/IFAAServiceStock/IFAAServiceStock.apk;OVERRIDES=IFAAService
 
 # eSIM
-# gone in OS4.0.7.0: mi_ext/product/etc/default-permissions/EuiccGoogle-default-permissions-google.xml:product/etc/default-permissions/EuiccGoogle-default-permissions-google.xml
-# gone in OS4.0.7.0: mi_ext/product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk:product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk;PRESIGNED
+mi_ext/product/etc/default-permissions/EuiccGoogle-default-permissions-google.xml:product/etc/default-permissions/EuiccGoogle-default-permissions-google.xml|2220d581a18a73be9e156574b247e445952ce5bf
+mi_ext/product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk:product/priv-app/EuiccGoogle_arm64/EuiccGoogle_arm64.apk;PRESIGNED|bcd1179af6dffd9693a4eaaa2e12c13e09de6794
 
 # RIL
 odm/etc/me_config.xml|fa5ef8a06396d0209261a9c6707daa728b0bdc10
