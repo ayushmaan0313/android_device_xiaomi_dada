@@ -1,27 +1,28 @@
-From af52d330bd8a552effea7e8bd70c0960a9a447fc Mon Sep 17 00:00:00 2001
+From d77fea1ccf85bb51d64272013e3dd414b21c9fe0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Wed, 18 Nov 2026 09:53:12 +0000
+Date: Wed, 18 Nov 2026 10:37:26 +0000
 Subject: [PATCH] DngCreator: Use the dynamic white level when available
 
 The black level already prefers android.sensor.dynamicBlackLevel from the
 capture result, but the white level always came from the static
-android.sensor.info.whiteLevel. Multi-frame RAW pipelines such as Xiaomi
-Ultra RAW output samples far above the sensor's 10-bit white level and
-report the real one in android.sensor.dynamicWhiteLevel, so their DNGs
-were written with WhiteLevel 1023 and showed up clipped in raw editors.
+android.sensor.info.whiteLevel. On dada, Ultra RAW frames reach 17600
+and the HAL reports exactly that per frame, while the fixed 16383 used for
+described Ultra RAW frames still clipped them and undescribed ones got the
+10-bit 1023. Prefer the dynamic white level and keep the old values as the
+fallback.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01HNVbRcFV164ksE7dzpf3kY
-Change-Id: I01492dacb795d8b37172c83ae64fdc41303273d4
+Change-Id: I142740bb7b1f0bfae9bb8cb8a355fb75da894057
 ---
- .../jni/android_hardware_camera2_DngCreator.cpp | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../android_hardware_camera2_DngCreator.cpp   | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
 diff --git a/core/jni/android_hardware_camera2_DngCreator.cpp b/core/jni/android_hardware_camera2_DngCreator.cpp
-index f7d4e4cc2..3a1bd96e1 100644
+index 22befde0d..d14de605b 100644
 --- a/core/jni/android_hardware_camera2_DngCreator.cpp
 +++ b/core/jni/android_hardware_camera2_DngCreator.cpp
-@@ -1728,11 +1728,20 @@ static sp<TiffWriter> DngCreator_setup(JNIEnv* env, jobject thiz, uint32_t image
+@@ -1787,15 +1787,24 @@ static sp<TiffWriter> DngCreator_setup(JNIEnv* env, jobject thiz, uint32_t image
      }
  
      {
@@ -34,6 +35,10 @@ index f7d4e4cc2..3a1bd96e1 100644
 -                characteristics.find(ANDROID_SENSOR_INFO_WHITE_LEVEL);
 -        BAIL_IF_EMPTY_RET_NULL_SP(entry, env, TAG_WHITELEVEL, writer);
 -        uint32_t whiteLevel = static_cast<uint32_t>(entry.data.i32[0]);
+-        if (GetProperty("ro.product.device", "") == "dada" &&
+-                nativeContext->hasDescription() &&
+-                nativeContext->getDescription() == String8("Xiaomi Ultra RAW")) {
+-            whiteLevel = 16383;
 +                results.find(ANDROID_SENSOR_DYNAMIC_WHITE_LEVEL);
 +        if (entry.count != 0 && entry.data.i32[0] > 0) {
 +            whiteLevel = static_cast<uint32_t>(entry.data.i32[0]);
@@ -42,10 +47,14 @@ index f7d4e4cc2..3a1bd96e1 100644
 +            entry = characteristics.find(ANDROID_SENSOR_INFO_WHITE_LEVEL);
 +            BAIL_IF_EMPTY_RET_NULL_SP(entry, env, TAG_WHITELEVEL, writer);
 +            whiteLevel = static_cast<uint32_t>(entry.data.i32[0]);
-+        }
++            if (GetProperty("ro.product.device", "") == "dada" &&
++                    nativeContext->hasDescription() &&
++                    nativeContext->getDescription() == String8("Xiaomi Ultra RAW")) {
++                whiteLevel = 16383;
++            }
+         }
          BAIL_IF_INVALID_RET_NULL_SP(writer->addEntry(TAG_WHITELEVEL, 1, &whiteLevel, TIFF_IFD_0),
                  env, TAG_WHITELEVEL, writer);
-     }
 -- 
 2.43.0
 
