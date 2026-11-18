@@ -14,7 +14,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # AxionOS
 TARGET_DISABLE_EPPE := true
-AXION_CAMERA_REAR_INFO := 50,50,60
+AXION_CAMERA_REAR_INFO := 50,50,50
 AXION_CAMERA_FRONT_INFO := 32
 AXION_PROCESSOR := Snapdragon_8_Elite
 
