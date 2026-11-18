@@ -18,6 +18,14 @@ AXION_CAMERA_REAR_INFO := 50,50,50
 AXION_CAMERA_FRONT_INFO := 32
 AXION_PROCESSOR := Snapdragon_8_Elite
 
+# AxionOS device features
+BYPASS_CHARGE_SUPPORTED := true
+HBM_SUPPORTED := true
+HBM_NODE := framework
+TARGET_DOZE_DOUBLE_TAP_PULSE_SUPPORTED := true
+TARGET_DOZE_PICKUP_PULSE_SUPPORTED := true
+TARGET_DOZE_TAP_PULSE_SUPPORTED := true
+
 # Inherit some common Lineage stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
