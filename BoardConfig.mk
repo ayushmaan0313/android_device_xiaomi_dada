@@ -8,6 +8,8 @@ DEVICE_PATH := device/xiaomi/dada
 KERNEL_PATH := $(DEVICE_PATH)-kernel
 
 # Inherit from sm8750-common
+$(call soong_config_set,qtidisplay,panel_dimensions_in_tenth_mm,true)
+
 include device/xiaomi/sm8750-common/BoardConfigCommon.mk
 
 # Display

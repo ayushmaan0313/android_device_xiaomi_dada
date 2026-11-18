@@ -1,0 +1,41 @@
+From e3804a404521d89e55f0367f3a50d923f9816a54 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 18 Nov 2026 09:15:54 +0000
+Subject: [PATCH] hal: Define panel_dimensions_in_tenth_mm soong variable
+
+Some panels (e.g. Xiaomi DSI panels) report their physical size to DRM in
+tenths of a millimetre. Expose a qtidisplay soong variable that sdm can use
+to scale the reported size before computing the display DPI.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HNVbRcFV164ksE7dzpf3kY
+Change-Id: I8b44aea3ff31e091f40d8267fc3319ee488a07eb
+---
+ Android.bp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Android.bp b/Android.bp
+index 6dece07..8e12e9d 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -10,6 +10,7 @@ soong_config_module_type {
+         "udfps",
+         "oplus_udfps",
+         "samsung_udfps",
++        "panel_dimensions_in_tenth_mm",
+         "default",
+         "var3",
+         "llvmcov",
+@@ -172,6 +173,9 @@ qtidisplay_cc_defaults {
+                 "-DUDFPS_ZPOS",
+             ],
+         },
++        panel_dimensions_in_tenth_mm: {
++            cflags: ["-DPANEL_DIMENSIONS_IN_TENTH_MM"],
++        },
+         var3 : {
+             enabled: false,
+             conditions_default: {
+-- 
+2.43.0
+
