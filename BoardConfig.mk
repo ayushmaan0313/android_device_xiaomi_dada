@@ -69,7 +69,7 @@ TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/kernel
 TARGET_KERNEL_VERSION := 6.6
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
-TARGET_BOARD_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-headers
+TARGET_BOARD_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-headers-qcom
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load.recovery))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_dlkm/modules.load))
@@ -106,6 +106,14 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
 # Display
 TARGET_SCREEN_DENSITY := 520
+# The CAF sm8750 display HAL: composer3 V3 (Android 17 interfaces) and the
+# Xiaomi panel size report. LineageOS sets the composer version in its common
+# QCOM config; AOSPA does not.
+$(call soong_config_set,qtidisplay,composer_version,v3_3)
+$(call soong_config_set,qtidisplay,panel_dimensions_in_tenth_mm,true)
+
+# UFS tools use the bsg interface (no scsi/ufs/ioctl.h in GKI headers)
+$(call soong_config_set,ufsbsg,ufsframework,bsg)
 
 # Security patch levels
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
