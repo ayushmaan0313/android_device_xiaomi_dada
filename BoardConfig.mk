@@ -123,6 +123,7 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 TARGET_EXCLUDE_QCOM_SEPOLICY := true
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include device/qcom/common/sepolicy/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Verified boot
 BOARD_AVB_ENABLE := true

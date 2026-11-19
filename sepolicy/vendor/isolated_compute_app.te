@@ -1,0 +1,5 @@
+# QCOM's product policy makes isolated_compute_app a DSP HAL client
+# (device/qcom/sepolicy/generic/product/private/isolated_compute_app.te).
+# Android 17 only lets isolated_compute_app find services that opt in
+# through isolated_compute_allowed_service (system/sepolicy sepolicy_test).
+typeattribute vendor_hal_dspmanager_aidlservice isolated_compute_allowed_service;
