@@ -61,3 +61,13 @@ include vendor/xiaomi/dada/BoardConfigVendor.mk
 
 # Firmware
 -include vendor/xiaomi/dada-firmware/BoardConfigVendor.mk
+
+# Firmware (HyperOS OS4.0.7.0, vendor/xiaomi/dada-firmware): written by the A/B
+# payload to the inactive slot along with the ROM, like an official OTA, so a
+# failed update leaves the other slot's firmware untouched. modemfirmware and
+# countrycode are region specific and deliberately not shipped. Only enabled
+# when the images are present, so a tree without them still builds a valid OTA.
+DADA_FIRMWARE_PARTITIONS :=     abl aop aop_config bluetooth cpucp cpucp_dtb devcfg dsp featenabler hyp     idmanager imagefv keymaster modem multiimgqti pdp pdp_cdb pvmfw qupfw shrm     soccp_dcd soccp_debug spuservice tz uefi uefisecapp xbl xbl_config xbl_ramdump
+ifneq ($(wildcard vendor/xiaomi/dada-firmware/radio/xbl.img),)
+AB_OTA_PARTITIONS += $(DADA_FIRMWARE_PARTITIONS)
+endif
