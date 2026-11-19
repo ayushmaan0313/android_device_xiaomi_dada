@@ -9,6 +9,11 @@ LOCAL_PATH := device/xiaomi/dada
 # BoardConfig.mk, so it is set here as well.
 TARGET_BOARD_PLATFORM := sun
 
+# Kernel: our prebuilt GKI layout is handled in this tree (see BoardConfig.mk),
+# so QCOM common's kernel-platform.mk, which expects device/qcom/sun-kernel with
+# Image, System.map and dtbs/, stays out.
+TARGET_USES_KERNEL_PLATFORM := false
+
 # Virtual A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk)
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
