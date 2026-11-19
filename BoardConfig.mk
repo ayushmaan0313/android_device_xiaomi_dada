@@ -97,6 +97,10 @@ TARGET_USERIMAGES_USE_F2FS := true
 
 # Recovery
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+# A/B: the OTA writes recovery_a/recovery_b directly, so no recovery-from-boot
+# patch is needed. Without this the build wants one, made with imgdiff, which
+# this Android 17 tree no longer ships.
+BOARD_USES_FULL_RECOVERY_IMAGE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
