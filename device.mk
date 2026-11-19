@@ -5,6 +5,10 @@
 
 LOCAL_PATH := device/xiaomi/dada
 
+# Platform. device/qcom/common reads this during product configuration, before
+# BoardConfig.mk, so it is set here as well.
+TARGET_BOARD_PLATFORM := sun
+
 # Virtual A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk)
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
