@@ -21,3 +21,7 @@ allow devicesettings_app vendor_sysfs_graphics:file r_file_perms;
 # DisplayFeature-backed DC dimming property.
 get_prop(devicesettings_app, vendor_displayfeature_prop)
 set_prop(devicesettings_app, vendor_displayfeature_prop)
+
+# Shared Xiaomi code in the parts app also looks up ro.miui.customized.region,
+# which is never set here; silence the lookup.
+dontaudit devicesettings_app default_prop:file read;
