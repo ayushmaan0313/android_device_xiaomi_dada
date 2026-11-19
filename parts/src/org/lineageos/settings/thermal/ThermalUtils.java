@@ -19,7 +19,9 @@ package org.lineageos.settings.thermal;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.SystemProperties;
 import android.os.UserHandle;
+import android.provider.Settings;
 import android.view.Display;
 import android.view.Surface;
 import android.view.WindowManager;
@@ -57,6 +59,11 @@ public final class ThermalUtils {
     private static final String THERMAL_STREAMING = "thermal.streaming=";
 
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
+
+    // GameSpace's Touch boost tile stores its state here; GameSpaceService marks a
+    // game session in ax_gaming_mode_active.
+    protected static final String PROP_TOUCH_BOOST = "persist.sys.touchboost_enable";
+    protected static final String KEY_GAMING_MODE_ACTIVE = "ax_gaming_mode_active";
 
     private boolean mTouchModeChanged;
 
@@ -183,8 +190,26 @@ public final class ThermalUtils {
 
         if (THERMAL_STATE_BENCHMARK.equals(state) || THERMAL_STATE_GAMING.equals(state)) {
             updateTouchModes(packageName);
+        } else if (isTouchBoostActive()) {
+            resetTouchModes();
+            applyTouchBoost();
         } else if (mTouchModeChanged) {
             resetTouchModes();
+        }
+    }
+
+    /** GameSpace touch boost is switched on and a game session is running. */
+    protected boolean isTouchBoostActive() {
+        return SystemProperties.getInt(PROP_TOUCH_BOOST, 0) == 1
+                && Settings.Secure.getIntForUser(mContext.getContentResolver(),
+                        KEY_GAMING_MODE_ACTIVE, 0, UserHandle.USER_CURRENT) == 1;
+    }
+
+    /** Puts the touch controller in Xiaomi's game mode (faster response and reporting). */
+    private void applyTouchBoost() {
+        if (TouchFeatureUtils.setModeValue(Constants.MODE_TOUCH_GAME_MODE, 1)) {
+            mTouchModeChanged = true;
+            updateTouchRotation();
         }
     }
 
@@ -193,11 +218,13 @@ public final class ThermalUtils {
         resetTouchModes();
 
         if (values == null || values.isEmpty()) {
+            if (isTouchBoostActive()) applyTouchBoost();
             return;
         }
 
         String[] value = values.split(",");
         if (value.length <= Constants.TOUCH_RESISTANT) {
+            if (isTouchBoostActive()) applyTouchBoost();
             return;
         }
 
@@ -206,7 +233,8 @@ public final class ThermalUtils {
         final int touchSensitivity;
         final int touchResistant;
         try {
-            gameMode = Integer.parseInt(value[Constants.TOUCH_GAME_MODE]);
+            gameMode = isTouchBoostActive()
+                    ? 1 : Integer.parseInt(value[Constants.TOUCH_GAME_MODE]);
             touchResponse = Integer.parseInt(value[Constants.TOUCH_RESPONSE]);
             touchSensitivity = Integer.parseInt(value[Constants.TOUCH_SENSITIVITY]);
             touchResistant = Integer.parseInt(value[Constants.TOUCH_RESISTANT]);

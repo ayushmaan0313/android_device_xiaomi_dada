@@ -27,6 +27,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Configuration;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
@@ -35,6 +41,28 @@ public class ThermalService extends Service {
 
     private static final String TAG = "ThermalService";
     private static final boolean DEBUG = false;
+
+    // Sent by GameSpace when its Touch boost tile changes persist.sys.touchboost_enable.
+    // The receiver only re-reads that system-only property, so a spoofed broadcast
+    // cannot turn anything on.
+    private static final String ACTION_TOUCH_BOOST_CHANGED =
+            "com.android.axion.gamespace.action.TOUCH_BOOST_CHANGED";
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+
+    private final BroadcastReceiver mTouchBoostReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            setThermalProfile();
+        }
+    };
+
+    private final ContentObserver mGamingModeObserver = new ContentObserver(mHandler) {
+        @Override
+        public void onChange(boolean selfChange, Uri uri) {
+            setThermalProfile();
+        }
+    };
 
     private boolean mScreenOn = true;
     private String mCurrentApp = "";
@@ -94,6 +122,11 @@ public class ThermalService extends Service {
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         this.registerReceiver(mIntentReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        this.registerReceiver(mTouchBoostReceiver,
+                new IntentFilter(ACTION_TOUCH_BOOST_CHANGED), Context.RECEIVER_EXPORTED);
+        getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor(ThermalUtils.KEY_GAMING_MODE_ACTIVE), false,
+                mGamingModeObserver, UserHandle.USER_ALL);
     }
 
     private void setThermalProfile() {

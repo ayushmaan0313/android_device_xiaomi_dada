@@ -28,3 +28,6 @@ binder_call(devicesettings_app, surfaceflinger)
 # GameBar GPU information.
 binder_call(devicesettings_app, gpuservice)
 
+
+# GameSpace touch boost state (persist.sys.touchboost_enable).
+get_prop(devicesettings_app, system_prop)
