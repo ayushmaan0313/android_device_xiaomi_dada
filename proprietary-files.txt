@@ -1740,20 +1740,20 @@ vendor/lib64/vendor.qti.hardware.agm-V1-ndk.so|e719eeddc3c8c05ca2be09b4002e1a61b
 # Audio AIDL libraries needed by the stock audio stack
 vendor/lib64/com.android.ozoaudio.notify-V1-ndk.so|5e376c900bb5d324cb006e4cfd30e3c2b70d4ff2
 vendor/lib64/android.media.audio.common.types-V3-ndk.so;MAKE_COPY_RULE_ONLY|c0278615eae9593a612e6fddf9bcc5c594709dc9
-vendor/lib64/android.media.audio.common.types-V6-ndk.so|f4e0fb404f9460d0910a511892f577b8d9c9fa2b
-vendor/lib64/android.hardware.audio.core-V2-ndk.so;MAKE_COPY_RULE_ONLY|d9e647aa8d1125d4a263dd8598f49742b231d9c1
-vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk.so;MAKE_COPY_RULE_ONLY|189d487f3bce82e2fced1f2ca7cfa9e0b34feae3
-vendor/lib64/android.hardware.audio.effect-V2-ndk.so;MAKE_COPY_RULE_ONLY|a1d6d0fd42f4716de363e59e3525f44b84b6cb5d
-vendor/lib64/android.hardware.bluetooth.audio-V4-ndk.so;MAKE_COPY_RULE_ONLY|9403c9bbfd5b40cc661e734c022dcfc8b3f9306b
+vendor/lib64/android.media.audio.common.types-V6-ndk.so:vendor/lib64/android.media.audio.common.types-V6-ndk_prebuilt.so;FIX_SONAME
+vendor/lib64/android.hardware.audio.core-V2-ndk.so:vendor/lib64/android.hardware.audio.core-V2-ndk_prebuilt.so;FIX_SONAME
+vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk.so:vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk_prebuilt.so;FIX_SONAME
+vendor/lib64/android.hardware.audio.effect-V2-ndk.so:vendor/lib64/android.hardware.audio.effect-V2-ndk_prebuilt.so;FIX_SONAME
+vendor/lib64/android.hardware.bluetooth.audio-V4-ndk.so:vendor/lib64/android.hardware.bluetooth.audio-V4-ndk_prebuilt.so;FIX_SONAME
 vendor/lib64/android.hardware.common-V2-ndk.so;MAKE_COPY_RULE_ONLY|1857b3b6fb2bf0c12bd52ea17d021be899951807
 vendor/lib64/android.hardware.common.fmq-V1-ndk.so;MAKE_COPY_RULE_ONLY|ec03dc851035ef52e9fbfbc7c020793c6a6e441a
 vendor/lib64/qti-audio-types-aidl-V1-ndk.so;MAKE_COPY_RULE_ONLY|64dcbcfed15d904dd64c842b72ccdeee686cb5fc
 
 # Audio helper libraries
 vendor/lib64/libaudioaidlcommon.so;MAKE_COPY_RULE_ONLY|57d5f2704977b244601d4c3261774bdfe5b929fb
-vendor/lib64/libaudio_aidl_conversion_common_ndk.so;MAKE_COPY_RULE_ONLY|ba7cf9c1f2aa2a626d4c80534b4bc9e213ed9fef
-vendor/lib64/android.hardware.bluetooth.audio-impl.so;MAKE_COPY_RULE_ONLY|0e1aae7ef3cea8404701e7ffa39564ad19aa1546
-vendor/lib64/libbluetooth_audio_session_aidl.so;MAKE_COPY_RULE_ONLY|52adce17af8554e80f058dbdde310c3b990a4708
+vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so;FIX_SONAME
+vendor/lib64/android.hardware.bluetooth.audio-impl.so:vendor/lib64/android.hardware.bluetooth.audio-impl_prebuilt.so;FIX_SONAME
+vendor/lib64/libbluetooth_audio_session_aidl.so:vendor/lib64/libbluetooth_audio_session_aidl_prebuilt.so;FIX_SONAME
 vendor/lib64/libalsautilsv2.so;MAKE_COPY_RULE_ONLY|2917f6aa9b118f7ca49dd4173076dfb00cf18b04
 vendor/lib64/libnbaio_mono.so;MAKE_COPY_RULE_ONLY|aeab317f1717f5e2d3693b0d0659fe7a3cd3f3a8
 vendor/lib64/libtinyalsav2.so;MAKE_COPY_RULE_ONLY|3b59a664610e1c56aff26ed59137c26eefc3c740

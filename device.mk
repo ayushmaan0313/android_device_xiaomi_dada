@@ -66,21 +66,11 @@ PRODUCT_COPY_FILES += \
 # Ramdisk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
-# QTI common components (as in the AOSPA celerity trees). No audio: the stock
-# HyperOS audio stack ships from the vendor blobs; the CAF audio HAL source
-# does not implement Android 17's audio.core V4.
-TARGET_COMMON_QTI_COMPONENTS := \
-    alarm \
-    av \
-    bt \
-    display \
-    gps \
-    overlay \
-    perf \
-    telephony \
-    usb \
-    wfd \
-    wlan
+# QTI common components. The stock HyperOS OS4.0.7.0 vendor blobs provide the
+# sun platform stack (audio, display, media, perf, telephony, GPS, WFD); the
+# AOSPA vendor/qcom/common blob sets target older platforms (display/media 5.10,
+# adreno s), so only the components without overlapping blobs stay.
+TARGET_COMMON_QTI_COMPONENTS :=     bt     overlay     usb     wlan
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

@@ -13,6 +13,7 @@ from os import path
 
 import extract_utils.tools
 
+from extract_utils.fixups import flatten_fixups
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -524,11 +525,86 @@ lib_fixups: lib_fixups_user_type = {
     **dada_lib_fixups,
 }
 
-blob_fixups: blob_fixups_user_type = {
-    **common_blob_fixups,
-    **dada_blob_fixups,
-    **extra_blob_fixups,
+# ---- Xiaomi audio AIDL chain (generated from OS4.0.7.0) ----
+
+# Xiaomi built these against their snapshot of android.media.audio.common.types
+# V6, still the unfrozen `current` in Android 17 source, so the stock audio
+# stack ships and links Xiaomi's copies under a _prebuilt name.
+XIAOMI_AUDIO_AIDL = (
+    'android.hardware.audio.core-V2-ndk',
+    'android.hardware.audio.core.sounddose-V2-ndk',
+    'android.hardware.audio.effect-V2-ndk',
+    'android.hardware.bluetooth.audio-V4-ndk',
+    'android.hardware.bluetooth.audio-impl',
+    'android.media.audio.common.types-V6-ndk',
+    'libaudio_aidl_conversion_common_ndk',
+    'libbluetooth_audio_session_aidl',
+)
+
+xiaomi_audio_aidl_users = {
+    'vendor/lib64/android.hardware.audio.core-V2-ndk_prebuilt.so': ('android.hardware.audio.core.sounddose-V2-ndk', 'android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk_prebuilt.so': ('android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/android.hardware.audio.effect-V2-ndk_prebuilt.so': ('android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/android.hardware.bluetooth.audio-impl_prebuilt.so': ('android.hardware.bluetooth.audio-V4-ndk', 'libbluetooth_audio_session_aidl',),
+    'vendor/lib64/btaudio_offload_if.so': ('android.hardware.bluetooth.audio-V4-ndk',),
+    'vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so': ('android.hardware.bluetooth.audio-V4-ndk',),
+    'vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so': ('android.hardware.audio.core-V2-ndk', 'android.hardware.bluetooth.audio-V4-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/hw/libaudiocorehal.default.so': ('android.hardware.audio.core-V2-ndk',),
+    'vendor/lib64/hw/libaudiocorehal.qti.so': ('android.hardware.audio.core-V2-ndk', 'android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/hw/libaudioeffecthal.qti.so': ('android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so': ('android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/libaudioplatformconverter.qti.so': ('android.hardware.audio.core-V2-ndk',),
+    'vendor/lib64/libaudioserviceexampleimpl.so': ('android.hardware.audio.core-V2-ndk', 'android.hardware.audio.core.sounddose-V2-ndk', 'android.hardware.bluetooth.audio-V4-ndk', 'android.hardware.bluetooth.audio-impl', 'android.media.audio.common.types-V6-ndk', 'libaudio_aidl_conversion_common_ndk', 'libbluetooth_audio_session_aidl',),
+    'vendor/lib64/libbluetooth_audio_session_aidl_prebuilt.so': ('android.hardware.bluetooth.audio-V4-ndk',),
+    'vendor/lib64/libbluetooth_audio_session_aidl_qti.so': ('android.hardware.bluetooth.audio-V4-ndk',),
+    'vendor/lib64/libqtigefar.so': ('android.hardware.audio.core-V2-ndk',),
+    'vendor/lib64/libswspatializeraidl_ext.so': ('android.hardware.audio.effect-V2-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/libwfdmmsrc_proprietary.so': ('android.hardware.audio.core-V2-ndk',),
+    'vendor/lib64/soundfx/libbundleaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libdlbvolaidl.so': ('android.hardware.audio.effect-V2-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libdownmixaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/soundfx/libdynamicsprocessingaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/soundfx/libhwdapaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libloudnessenhanceraidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/soundfx/libmiwndnsprocessingaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libozoaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libqcompostprocbundle.so': ('android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/soundfx/libqcomvisualizer.so': ('android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/soundfx/libqcomvoiceprocessing.so': ('android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/soundfx/libquasar.so': ('android.hardware.audio.effect-V2-ndk',),
+    'vendor/lib64/soundfx/libreverbaidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/soundfx/libspatializeraidl.so': ('android.hardware.audio.core-V2-ndk', 'android.hardware.audio.effect-V2-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libswgamedapaidl.so': ('android.hardware.audio.effect-V2-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libswspatializeraidl.so': ('android.hardware.audio.effect-V2-ndk', 'libaudio_aidl_conversion_common_ndk',),
+    'vendor/lib64/soundfx/libvisualizeraidl.so': ('android.hardware.audio.effect-V2-ndk', 'android.media.audio.common.types-V6-ndk',),
+    'vendor/lib64/soundfx/libvolumelistener.so': ('android.hardware.audio.effect-V2-ndk',),
 }
+
+
+
+def xiaomi_audio_aidl_blob_fixups() -> blob_fixups_user_type:
+    fixups: blob_fixups_user_type = {}
+    for file, libs in xiaomi_audio_aidl_users.items():
+        fixup = blob_fixup()
+        for lib in libs:
+            fixup.replace_needed(f'{lib}.so', f'{lib}_prebuilt.so')
+        fixups[file] = fixup
+    return fixups
+
+
+# Merge per file (a plain {**a, **b} would let a later key replace an earlier one).
+blob_fixups: blob_fixups_user_type = {}
+for part in (
+    common_blob_fixups,
+    dada_blob_fixups,
+    extra_blob_fixups,
+    xiaomi_audio_aidl_blob_fixups(),
+):
+    for file, fixup in flatten_fixups(part).items():
+        if file in blob_fixups:
+            blob_fixups[file].merge(fixup)
+        else:
+            blob_fixups[file] = fixup
 
 module = ExtractUtilsModule(
     'dada',
