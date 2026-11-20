@@ -93,3 +93,8 @@ PRODUCT_PACKAGES += \
 
 # Proprietary files (HyperOS OS4.0.7.0)
 $(call inherit-product, vendor/xiaomi/dada/dada-vendor.mk)
+
+# Display: the stock HyperOS display stack (composer, allocator, mapper, SDM)
+# ships from the vendor blobs, as on AxionOS, so the source display HAL stays
+# out of Soong's scan (its allocator-service shares the stock one's install path).
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom/display
