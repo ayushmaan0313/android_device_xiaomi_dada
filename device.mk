@@ -49,11 +49,6 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += \
     android.hardware.fastboot-service.example_recovery
 
-# fstab
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \
-    $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
-
 # Kernel (prebuilt GKI) and modules
 DADA_KERNEL_PATH := device/xiaomi/dada-kernel
 PRODUCT_COPY_FILES += \
@@ -93,6 +88,35 @@ PRODUCT_PACKAGES += \
     update_engine \
     update_engine_sideload \
     update_verifier
+
+# Platform setup (ported from the AxionOS sm8750-common tree)
+$(call inherit-product, $(LOCAL_PATH)/common.mk)
+
+# Android Virtualization Framework: stock pvmfw cannot verify the platform's AVF
+# remote-attestation Service VM, so AVF stays on without remote attestation.
+PRODUCT_SYSTEM_PROPERTIES += \
+    avf.remote_attestation.enabled=false
+
+# The stock camera HAL loads the frozen sensors AIDL V2 directly, while the
+# platform sensorservice uses V3.
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-V2-ndk
+
+# Overlays
+PRODUCT_PACKAGES += \
+    FrameworksResDada \
+    FrameworksResDadaEsim \
+    SettingsOverlayDada \
+    SystemUIResDada
+
+# eSIM
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.euicc.mep.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.mep.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-EuiccGoogle.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-EuiccGoogle.xml
+
+# Screen attention (adaptive sleep)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/default-permissions/dada-default-permissions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/default-permissions/dada-default-permissions.xml
 
 # Proprietary files (HyperOS OS4.0.7.0)
 $(call inherit-product, vendor/xiaomi/dada/dada-vendor.mk)

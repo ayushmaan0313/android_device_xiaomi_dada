@@ -1,0 +1,12 @@
+# Bluetooth LE Audio (QTI BT audio HAL only provides the hardware offload session)
+ro.bluetooth.leaudio_offload.supported=true
+
+# DPM
+persist.vendor.dpm.feature=11
+
+# Radio
+ro.telephony.sim_slots.count=2
+telephony.active_modems.max_count=2
+
+# Audio HAL Adapter Vendor Extension (required for voice call audio)
+ro.audio.ihaladaptervendorextension_enabled=true

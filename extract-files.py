@@ -32,6 +32,7 @@ from extract_utils.utils import run_cmd
 # The QTI repos in AOSPA are not Soong namespaces, so only this tree is imported.
 namespace_imports = [
     'device/xiaomi/dada',
+    'hardware/xiaomi',
 ]
 
 

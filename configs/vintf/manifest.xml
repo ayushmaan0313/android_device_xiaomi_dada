@@ -1,9 +1,0 @@
-<!--
-    SPDX-FileCopyrightText: The PenguinOS Project
-    SPDX-License-Identifier: Apache-2.0
-
-    Skeleton device manifest. The HALs from the stock HyperOS vendor are
-    declared in Phase 2, when the vendor tree is generated.
--->
-<manifest version="1.0" type="device" target-level="202404">
-</manifest>

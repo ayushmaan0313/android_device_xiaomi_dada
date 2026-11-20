@@ -1,0 +1,86 @@
+on early-boot
+    chown system graphics /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+    chmod 0664 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+
+on boot
+    chown system system /dev/xiaomi-touch
+    chmod 0660 /dev/xiaomi-touch
+
+    chmod 0660 /dev/xiaomi-fp
+    chown system system /dev/xiaomi-fp
+    chmod 0660 /dev/mifp_id
+    chown system system /dev/mifp_id
+    chown system system /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+    chmod 0664 /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+
+    # Lineage Health charging control - change ownership so HAL can write without dac_override
+    chown root root /sys/devices/platform/soc/soc:smart_charge/smart_batt
+    chown root root /sys/devices/platform/soc/soc:mca_business_charger/debug_ctrl
+    chmod 0644 /sys/devices/platform/soc/soc:smart_charge/smart_batt
+    chmod 0644 /sys/devices/platform/soc/soc:mca_business_charger/debug_ctrl
+
+on post-fs-data
+    # for primary panel
+    chown system system /sys/class/mi_display/disp-DSI-0/wp_info
+    chmod 0444 /sys/class/mi_display/disp-DSI-0/wp_info
+    chown system system /sys/class/mi_display/disp-DSI-0/brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/brightness_clone
+    chown system system /sys/class/mi_display/disp-DSI-0/max_brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/max_brightness_clone
+
+    # for secondary panel
+    chown system system /sys/class/mi_display/disp-DSI-1/wp_info
+    chmod 0444 /sys/class/mi_display/disp-DSI-1/wp_info
+    chown system system /sys/class/mi_display/disp-DSI-1/brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-1/brightness_clone
+    chown system system /sys/class/mi_display/disp-DSI-1/max_brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-1/max_brightness_clone
+
+    mkdir /data/vendor/misc 01771 system system
+    mkdir /data/vendor/misc/mi_fp 0770 system system
+    mkdir /persist/mi_fp 0770 system system
+    mkdir /mnt/vendor/persist/mi_fp 0770 system system
+    mkdir /data/vendor/fpc 0770 system system
+    mkdir /data/vendor/fpdump 0770 system system
+    mkdir /data/vendor/goodix 0770 system system
+    mkdir /data/vendor/fpdata 0770 system system
+    mkdir /data/vendor/fingerprint 0770 system system
+    mkdir /mnt/vendor/persist/goodix 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint 0777 system system
+    mkdir /data/vendor/fpdump/qfs4008 0777 system system
+    mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
+
+service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.xiaomi-multihal
+    override
+    class hal
+    user system
+    group system wakelock context_hub input uhid
+    writepid /dev/cpuset/system-background/tasks
+    socket audio_us_socket_1 seqpacket 0666 system system
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+# The fingerprint TA's check.bin on persist carries a label from the stock policy
+# that this one doesn't define (unlabeled), so qseecomd could not read or write it.
+# Relabel the file itself: restorecon_recursive skips a tree whose stored
+# restorecon digest already matches, and would leave this one file untouched.
+on post-fs-data
+    restorecon /mnt/vendor/persist/data/pfm/check.bin
+    # QTI's init.qti.display_boot.sh sets debug.sf.enable_vrr_config=1 for SM8750
+    # with the rest of its VRR / HAL self-refresh set, but a vendor script domain
+    # may not set a core debug.* property (neverallow), so its setprop was denied
+    # and SurfaceFlinger ran without the VRR config. vendor_init is allowed to set
+    # it, and this runs before SurfaceFlinger starts.
+    setprop debug.sf.enable_vrr_config 1
+
+# One-time Dolby database rebuild when the shipped dax-default.xml changes.
+# Runs before class hal starts the Dolby service.
+service dolby_dax_rev /vendor/bin/init.dolby_dax.sh
+    user media
+    group media audio
+    oneshot
+    disabled
+
+on post-fs-data
+    mkdir /data/vendor/dolby 0770 media media
+    exec_start dolby_dax_rev

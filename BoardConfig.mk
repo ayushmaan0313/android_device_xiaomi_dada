@@ -6,6 +6,7 @@
 #
 
 DEVICE_PATH := device/xiaomi/dada
+COMMON_PATH := $(DEVICE_PATH)/common
 KERNEL_PATH := device/xiaomi/dada-kernel
 
 BUILD_BROKEN_DUP_RULES := true
@@ -28,6 +29,11 @@ AB_OTA_PARTITIONS += \
     vendor \
     vendor_boot \
     vendor_dlkm
+
+# API levels: the device launched with board API 202404; new genfs labels are
+# authored against the frozen 202504 vendor policy API.
+BOARD_SHIPPING_API_LEVEL := 202404
+BOARD_GENFS_LABELS_VERSION := 202504
 
 # Architecture
 TARGET_ARCH := arm64
@@ -101,7 +107,7 @@ BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
 # patch is needed. Without this the build wants one, made with imgdiff, which
 # this Android 17 tree no longer ships.
 BOARD_USES_FULL_RECOVERY_IMAGE := true
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
 # Display
@@ -111,6 +117,28 @@ TARGET_SCREEN_DENSITY := 520
 # QCOM config; AOSPA does not.
 $(call soong_config_set,qtidisplay,composer_version,v3_3)
 $(call soong_config_set,qtidisplay,panel_dimensions_in_tenth_mm,true)
+
+# Xiaomi display features (dual ambient light sensors, CWB) and the stock
+# allocator, which shares the stock camera stack's private gralloc ABI.
+$(call soong_config_set,xiaomi_display,cwb_notify_sensor,true)
+$(call soong_config_set,xiaomi_display,dual_als_fusion,true)
+$(call soong_config_set,qtidisplay,prebuilt_allocator,true)
+
+# Fingerprint: dada's qcom_us backend implements Xiaomi's V2 legacy ABI.
+$(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
+
+# Filesystem
+TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/configs/config.fs
+
+# Properties
+TARGET_ODM_PROP += $(COMMON_PATH)/configs/properties/odm.prop $(DEVICE_PATH)/configs/properties/odm.prop
+TARGET_PRODUCT_PROP += $(COMMON_PATH)/configs/properties/product.prop
+TARGET_SYSTEM_PROP += $(COMMON_PATH)/configs/properties/system.prop
+TARGET_SYSTEM_EXT_PROP += $(COMMON_PATH)/configs/properties/system_ext.prop
+TARGET_VENDOR_PROP += $(COMMON_PATH)/configs/properties/vendor.prop
+
+# RIL
+ENABLE_VENDOR_RIL_SERVICE := true
 
 # UFS tools use the bsg interface (no scsi/ufs/ioctl.h in GKI headers)
 $(call soong_config_set,ufsbsg,ufsframework,bsg)
@@ -123,7 +151,15 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 TARGET_EXCLUDE_QCOM_SEPOLICY := true
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include device/qcom/common/sepolicy/SEPolicy.mk
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    $(COMMON_PATH)/sepolicy/vendor \
+    $(DEVICE_PATH)/sepolicy/vendor
+# diag-router policy for user builds; userdebug/eng get it from the CAF test policy.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/diag
+endif
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
 # Verified boot
 BOARD_AVB_ENABLE := true
@@ -144,7 +180,18 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 # VINTF
-DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(COMMON_PATH)/configs/vintf/compatibility_matrix.xiaomi.xml \
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+DEVICE_MATRIX_FILE := \
+    $(COMMON_PATH)/configs/vintf/compatibility_matrix.xml \
+    $(COMMON_PATH)/configs/vintf/compatibility_matrix_aidl.xml
+DEVICE_MANIFEST_SKUS := sun
+DEVICE_MANIFEST_SUN_FILES := \
+    $(COMMON_PATH)/configs/vintf/manifest_audio.xml \
+    $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
+    $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
+    $(COMMON_PATH)/configs/vintf/dms-service.xml
 
 # Wi-Fi: driver, supplicant/hostapd libraries and state control come from the
 # QTI wlan component (device/qcom/common/vendor/wlan/qti-wlan.mk), which names

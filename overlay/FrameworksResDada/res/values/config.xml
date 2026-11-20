@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The HAL fuses the under-display TCS3720 and rear TCS3408 ALS values. -->
+    <string name="config_displayLightSensorType" translatable="false">xiaomi.sensor.fused_light</string>
+
+    <!-- This on-change sensor does not always resend an unchanged value after screen-on. -->
+    <bool name="config_autoBrightnessResetAmbientLuxAfterWarmUp">false</bool>
+
+    <!-- Screen brightness used to dim the screen when the user activity
+         timeout expires.  May be less than the minimum allowed brightness setting
+         that can be set by the user. -->
+    <integer name="config_screenBrightnessDim">15</integer>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.000854597</item>
+
+    <!-- Default screen brightness setting set.
+         -2 is invalid so setting will resort to int value specified above.
+         Must be in the range specified by minimum and maximum. -->
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.037419118</item>
+
+    <!-- Maximum screen brightness allowed by the power manager.
+         -2 is invalid so setting will resort to int value specified above.
+         Set this to 1.0 for maximum brightness range.
+         The user is forbidden from setting the brightness above this level. -->
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+
+    <!-- Minimum screen brightness setting allowed by power manager.
+         -2 is invalid so setting will resort to int value specified above.
+         Set this to 0.0 to allow screen to go to minimal brightness.
+         The user is forbidden from setting the brightness below this level. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.000854597</item>
+
+    <!-- The maximum range of gamma adjustment possible using the screen
+         auto-brightness adjustment setting. -->
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">100.0%</fraction>
+
+    <!-- An array of floats describing the screen brightness in nits corresponding to the backlight
+         values in the config_screenBrightnessBacklight array. Used for auto-brightness. -->
+    <array name="config_screenBrightnessNits">
+        <item>2.0</item>
+        <item>50.0</item>
+        <item>100.0</item>
+        <item>200.0</item>
+        <item>400.0</item>
+        <item>600.0</item>
+        <item>800.0</item>
+        <item>1000.0</item>
+        <item>1200.0</item>
+        <item>1400.0</item>
+        <item>1600.0</item>
+        <item>1800.0</item>
+        <item>3200.0</item>
+    </array>
+
+    <!-- An array of floats describing the screen backlight values corresponding to the brightness
+         values in the config_screenBrightnessNits array. Used for auto-brightness.
+         Values are normalized to 0.0-1.0 range. -->
+    <array name="config_screenBrightnessBacklight">
+        <item>0.000854597</item>
+        <item>0.03</item>
+        <item>0.06</item>
+        <item>0.12</item>
+        <item>0.22</item>
+        <item>0.32</item>
+        <item>0.42</item>
+        <item>0.50</item>
+        <item>0.57</item>
+        <item>0.64</item>
+        <item>0.70</item>
+        <item>0.7498474</item>
+        <item>1.0</item>
+    </array>
+
+    <!-- Array of desired screen brightness in nits corresponding to the lux values
+         in the config_autoBrightnessLevels array. The display brightness is defined as the measured
+         brightness of an all-white image.
+
+         If this is defined then:
+            - config_autoBrightnessLcdBacklightValues should not be defined
+            - config_screenBrightnessNits must be defined
+            - config_screenBrightnessBacklight must be defined
+
+         This array should have size one greater than the size of the config_autoBrightnessLevels
+         array. The brightness values must be non-negative and non-decreasing. This must be
+         overridden in platform specific overlays -->
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>3.85</item>
+        <item>8.45</item>
+        <item>13.06</item>
+        <item>17.66</item>
+        <item>22.25</item>
+        <item>26.86</item>
+        <item>31.46</item>
+        <item>33.92</item>
+        <item>35.28</item>
+        <item>36.89</item>
+        <item>38.51</item>
+        <item>40.25</item>
+        <item>42.06</item>
+        <item>43.99</item>
+        <item>46</item>
+        <item>48.11</item>
+        <item>50.33</item>
+        <item>52.64</item>
+        <item>55.04</item>
+        <item>57.54</item>
+        <item>60.8</item>
+        <item>62.83</item>
+        <item>65.63</item>
+        <item>68.51</item>
+        <item>72.36</item>
+        <item>74.58</item>
+        <item>77.76</item>
+        <item>81.04</item>
+        <item>84.4</item>
+        <item>87.88</item>
+        <item>91.44</item>
+        <item>91.95</item>
+        <item>92.44</item>
+        <item>92.96</item>
+        <item>93.45</item>
+        <item>93.94</item>
+        <item>94.42</item>
+        <item>94.91</item>
+        <item>95.4</item>
+        <item>95.91</item>
+        <item>96.38</item>
+        <item>96.86</item>
+        <item>97.34</item>
+        <item>97.81</item>
+        <item>98.3</item>
+        <item>99.89</item>
+        <item>101.5</item>
+        <item>103.09</item>
+        <item>104.78</item>
+        <item>106.29</item>
+        <item>107.9</item>
+        <item>109.51</item>
+        <item>111.1</item>
+        <item>112.71</item>
+        <item>114.3</item>
+        <item>115.91</item>
+        <item>117.5</item>
+        <item>119.11</item>
+        <item>120.71</item>
+        <item>122.39</item>
+        <item>123.92</item>
+        <item>125.51</item>
+        <item>127.14</item>
+        <item>128.8</item>
+        <item>130.46</item>
+        <item>138.75</item>
+        <item>149.38</item>
+        <item>170.63</item>
+        <item>192.87</item>
+        <item>216.45</item>
+        <item>240.54</item>
+        <item>265.16</item>
+        <item>290.22</item>
+        <item>302.94</item>
+        <item>368.92</item>
+        <item>437.78</item>
+        <item>509.84</item>
+        <item>585.67</item>
+        <item>664.21</item>
+        <item>678.27</item>
+        <item>692.33</item>
+        <item>706.39</item>
+        <item>720.45</item>
+        <item>734.5</item>
+        <item>748.56</item>
+        <item>762.62</item>
+        <item>776.68</item>
+        <item>790.74</item>
+        <item>804.79</item>
+        <item>818.85</item>
+        <item>832.91</item>
+        <item>846.97</item>
+        <item>861.03</item>
+        <item>875.08</item>
+        <item>889.13</item>
+        <item>903.19</item>
+        <item>917.25</item>
+        <item>931.3</item>
+        <item>945.36</item>
+        <item>959.42</item>
+        <item>987.54</item>
+        <item>1015.65</item>
+        <item>1043.77</item>
+        <item>1071.88</item>
+        <item>1100</item>
+        <item>1155</item>
+        <item>1210</item>
+        <item>1265</item>
+        <item>1320</item>
+        <item>1375</item>
+        <item>1430</item>
+        <item>1485</item>
+        <item>1540</item>
+        <item>1595</item>
+        <item>1650</item>
+        <item>1925</item>
+        <item>2200</item>
+        <item>2475</item>
+        <item>2750</item>
+        <item>3025</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+        <item>3200</item>
+    </array>
+
+    <!-- Array of output values for LCD backlight corresponding to the lux values
+         in the config_autoBrightnessLevels array.  This array should have size one greater
+         than the size of the config_autoBrightnessLevels array.
+         The brightness values must be between 0 and 255 and be non-decreasing.
+         This must be overridden in platform specific overlays -->
+    <integer-array name="config_autoBrightnessLcdBacklightValues" />
+
+    <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
+         The N entries of this array define N + 1 control points as follows:
+         (1-based arrays)
+
+         Point 1:            (0, value[1]):             lux <= 0
+         Point 2:     (level[1], value[2]):  0        < lux <= level[1]
+         Point 3:     (level[2], value[3]):  level[2] < lux <= level[3]
+         ...
+         Point N+1: (level[N], value[N+1]):  level[N] < lux
+
+         The control points must be strictly increasing.  Each control point
+         corresponds to an entry in the brightness backlight values arrays.
+         For example, if lux == level[1] (first element of the levels array)
+         then the brightness will be determined by value[2] (second element
+         of the brightness values array).
+
+         Spline interpolation is used to determine the auto-brightness
+         backlight values for lux levels between these control points.
+
+         Must be overridden in platform specific overlays -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+        <item>27</item>
+        <item>28</item>
+        <item>29</item>
+        <item>30</item>
+        <item>35</item>
+        <item>40</item>
+        <item>45</item>
+        <item>50</item>
+        <item>55</item>
+        <item>60</item>
+        <item>65</item>
+        <item>70</item>
+        <item>75</item>
+        <item>80</item>
+        <item>85</item>
+        <item>90</item>
+        <item>95</item>
+        <item>100</item>
+        <item>120</item>
+        <item>140</item>
+        <item>160</item>
+        <item>180</item>
+        <item>200</item>
+        <item>220</item>
+        <item>240</item>
+        <item>260</item>
+        <item>280</item>
+        <item>300</item>
+        <item>320</item>
+        <item>340</item>
+        <item>360</item>
+        <item>380</item>
+        <item>400</item>
+        <item>420</item>
+        <item>440</item>
+        <item>460</item>
+        <item>480</item>
+        <item>500</item>
+        <item>600</item>
+        <item>700</item>
+        <item>900</item>
+        <item>1100</item>
+        <item>1300</item>
+        <item>1500</item>
+        <item>1700</item>
+        <item>1900</item>
+        <item>2000</item>
+        <item>2500</item>
+        <item>3000</item>
+        <item>3500</item>
+        <item>4000</item>
+        <item>4500</item>
+        <item>5000</item>
+        <item>5500</item>
+        <item>6000</item>
+        <item>6500</item>
+        <item>7000</item>
+        <item>7500</item>
+        <item>8000</item>
+        <item>8500</item>
+        <item>9000</item>
+        <item>9500</item>
+        <item>10000</item>
+        <item>10500</item>
+        <item>11000</item>
+        <item>11500</item>
+        <item>12000</item>
+        <item>12500</item>
+        <item>13000</item>
+        <item>13500</item>
+        <item>14000</item>
+        <item>14500</item>
+        <item>15000</item>
+        <item>16000</item>
+        <item>17000</item>
+        <item>18000</item>
+        <item>19000</item>
+        <item>20000</item>
+        <item>21000</item>
+        <item>22000</item>
+        <item>23000</item>
+        <item>24000</item>
+        <item>25000</item>
+        <item>26000</item>
+        <item>27000</item>
+        <item>28000</item>
+        <item>29000</item>
+        <item>30000</item>
+        <item>35000</item>
+        <item>40000</item>
+        <item>45000</item>
+        <item>50000</item>
+        <item>55000</item>
+        <item>60000</item>
+        <item>64000</item>
+        <item>70000</item>
+        <item>75000</item>
+        <item>80000</item>
+        <item>85000</item>
+        <item>90000</item>
+        <item>95000</item>
+        <item>100000</item>
+    </integer-array>
+
+    <!-- Array of ambient lux threshold values. This is used for determining hysteresis constraint
+         values by calculating the index to use for lookup and then setting the constraint value
+         to the corresponding value of the array. The new brightening hysteresis constraint value
+         is the n-th element of config_ambientBrighteningThresholds, and the new darkening
+         hysteresis constraint value is the n-th element of config_ambientDarkeningThresholds.
+
+         The (zero-based) index is calculated as follows: (MAX is the largest index of the array)
+         condition                       calculated index
+         value < level[0]                0
+         level[n] <= value < level[n+1]  n+1
+         level[MAX] <= value             MAX+1 -->
+    <integer-array name="config_ambientThresholdLevels">
+        <item>2</item>
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>800</item>
+        <item>2000</item>
+        <item>4000</item>
+    </integer-array>
+
+    <!-- Array of hysteresis constraint values for brightening, represented as tenths of a
+         percent. The length of this array is assumed to be one greater than
+         config_ambientThresholdLevels. The brightening threshold is calculated as
+         lux * (1.0f + CONSTRAINT_VALUE). When the current lux is higher than this threshold,
+         the screen brightness is recalculated. See the config_ambientThresholdLevels
+         description for how the constraint value is chosen. -->
+     <integer-array name="config_ambientBrighteningThresholds">
+        <item>2</item>
+        <item>6</item>
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>400</item>
+        <item>600</item>
+        <item>1000</item>
+    </integer-array>
+
+    <!-- Array of hysteresis constraint values for darkening, represented as tenths of a
+         percent. The length of this array is assumed to be one greater than
+         config_ambientThresholdLevels. The darkening threshold is calculated as
+         lux * (1.0f - CONSTRAINT_VALUE). When the current lux is lower than this threshold,
+         the screen brightness is recalculated. See the config_ambientThresholdLevels
+         description for how the constraint value is chosen. -->
+    <integer-array name="config_ambientDarkeningThresholds">
+        <item>800</item>
+        <item>800</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+    </integer-array>
+
+    <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
+         for debouncing the light sensor.  Different constants are used to debounce the light sensor
+         when adapting to brighter or darker environments.  This parameter controls how quickly
+         brightness changes occur in response to an observed change in light level that exceeds the
+         hysteresis threshold. -->
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
+
+    <!-- Indicate whether to allow the device to suspend when the screen is off
+         due to the proximity sensor.  This resource should only be set to true
+         if the sensor HAL correctly handles the proximity sensor as a wake-up source.
+         Otherwise, the device may fail to wake out of suspend reliably.
+         The default is false. -->
+    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
+
+    <!-- Power Management: Specifies whether to decouple the auto-suspend state of the
+         device from the display on/off state.
+
+         When false, autosuspend_disable() will be called before the display is turned on
+         and autosuspend_enable() will be called after the display is turned off.
+         This mode provides best compatibility for devices using legacy power management
+         features such as early suspend / late resume.
+
+         When true, autosuspend_display() and autosuspend_enable() will be called
+         independently of whether the display is being turned on or off.  This mode
+         enables the power manager to suspend the application processor while the
+         display is on.
+
+         This resource should be set to "true" when a doze component has been specified
+         to maximize power savings but not all devices support it.
+
+         Refer to autosuspend.h for details.
+    -->
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+
+    <!-- Power Management: Specifies whether to decouple the interactive state of the
+         device from the display on/off state.
+
+         When false, setInteractive(..., true) will be called before the display is turned on
+         and setInteractive(..., false) will be called after the display is turned off.
+         This mode provides best compatibility for devices that expect the interactive
+         state to be tied to the display state.
+
+         When true, setInteractive(...) will be called independently of whether the display
+         is being turned on or off.  This mode enables the power manager to reduce
+         clocks and disable the touch controller while the display is on.
+
+         This resource should be set to "true" when a doze component has been specified
+         to maximize power savings but not all devices support it.
+
+         Refer to power.h for details.
+    -->
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- If device supports pickup/lift gesture -->
+    <bool name="config_dozePulsePickup">true</bool>
+
+    <!-- The default refresh rate for a given device. If a non-zero value is set for
+         config_defaultPeakRefreshRate, then config_defaultRefreshRate may be set to 0, in that case
+         the value set for config_defaultPeakRefreshRate will act as the default peak frame rate -->
+    <integer name="config_defaultRefreshRate">0</integer>
+
+    <!-- The default peak refresh rate for a given device. Change this value if you want to prevent
+         the framework from using higher refresh rates, even if display modes with higher refresh
+         rates are available from hardware composer. Only has an effect if the value is
+         non-zero. -->
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Burn-in protection: periodically shift the status bar and ambient display
+         content. The status bar amplitude comes from the SystemUI
+         status_bar_padding_*/status_bar_offset_max_y dimens; the offsets below only
+         apply to the ambient display (AOD). BurnInProtectionHelper moves in 2 px
+         steps and drops any step that leaves the window, so each window must be
+         at least 2 px wide. -->
+    <bool name="config_enableBurnInProtection">true</bool>
+    <integer name="config_burnInProtectionMinHorizontalOffset">0</integer>
+    <integer name="config_burnInProtectionMaxHorizontalOffset">2</integer>
+    <integer name="config_burnInProtectionMinVerticalOffset">0</integer>
+    <integer name="config_burnInProtectionMaxVerticalOffset">2</integer>
+
+    <!-- Enables or disables haptic effect when the text insertion/selection handle is moved
+         manually by the user. Off by default, since the expected haptic feedback may not be
+         available on some devices. -->
+    <bool name="config_enableHapticTextHandle">true</bool>
+
+    <!-- The bounding path of the cutout region of the main built-in display.
+         Must either be empty if there is no cutout region, or a string that is parsable by
+         {@link android.util.PathParser}.
+         The path is assumed to be specified in display coordinates with pixel units and in
+         the display's native orientation, with the origin of the coordinate system at the
+         center top of the display. Optionally, you can append either `@left` or `@right` to the
+         end of the path string, in order to change the path origin to either the top left,
+         or top right of the display.
+         To facilitate writing device-independent emulation overlays, the marker `@dp` can be
+         appended after the path string to interpret coordinates in dp instead of px units.
+         Note that a physical cutout should be configured in pixels for the best results.
+         Example for a 10px x 10px square top-center cutout:
+                <string ...>M -5,0 L -5,10 L 5,10 L 5,0 Z</string>
+         Example for a 10dp x 10dp square top-center cutout:
+                <string ...>M -5,0 L -5,10 L 5,10 L 5,0 Z @dp</string>
+         @see https://www.w3.org/TR/SVG/paths.html#PathData
+         -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -34 V 140 H 34 V 0 H 0 Z</string>
+    <!-- Package providing system-wide audio intelligence, including Live Caption permissions. -->
+    <string name="config_systemAudioIntelligence" translatable="false">com.google.android.as</string>
+    <!-- Component providing system-wide Live Caption transcription. -->
+    <string name="config_defaultSystemCaptionsManagerService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService</string>
+    <!-- Screen attention -->
+    <bool name="config_adaptive_sleep_available">true</bool>
+    <string name="config_defaultAttentionService" translatable="false">com.google.android.as/com.google.android.apps.miphone.aiai.attention.service.AiAiAttentionService</string>
+
+
+    <!-- Display white balance (adaptive colour) from the front + rear colour sensors.
+         xiaomi.sensor.dual_cct reports the fused ambient CCT in Kelvin in values[0]. -->
+    <bool name="config_displayWhiteBalanceAvailable">true</bool>
+    <bool name="config_displayWhiteBalanceEnabledDefault">true</bool>
+    <string name="config_displayWhiteBalanceColorTemperatureSensorName" translatable="false">xiaomi.sensor.dual_cct</string>
+    <integer name="config_displayWhiteBalanceColorTemperatureMin">4000</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureMax">8000</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureDefault">6500</integer>
+
+    <!-- Follow the room only partly, so warm lamps do not turn the screen orange. -->
+    <array name="config_displayWhiteBalanceAmbientColorTemperatures">
+        <item>2000.0</item>
+        <item>3000.0</item>
+        <item>4000.0</item>
+        <item>5000.0</item>
+        <item>6500.0</item>
+        <item>8000.0</item>
+        <item>10000.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceDisplayColorTemperatures">
+        <item>5500.0</item>
+        <item>5800.0</item>
+        <item>6100.0</item>
+        <item>6300.0</item>
+        <item>6500.0</item>
+        <item>6800.0</item>
+        <item>7000.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceStrongAmbientColorTemperatures">
+        <item>2000.0</item>
+        <item>3000.0</item>
+        <item>4000.0</item>
+        <item>5000.0</item>
+        <item>6500.0</item>
+        <item>8000.0</item>
+        <item>10000.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceStrongDisplayColorTemperatures">
+        <item>4800.0</item>
+        <item>5300.0</item>
+        <item>5800.0</item>
+        <item>6200.0</item>
+        <item>6500.0</item>
+        <item>7000.0</item>
+        <item>7300.0</item>
+    </array>
+</resources>

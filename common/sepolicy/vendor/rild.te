@@ -1,0 +1,9 @@
+get_prop(rild, vendor_miui_region_prop)
+get_prop(rild, vendor_miui_singlesim_prop)
+get_prop(rild, camera_config_prop)
+get_prop(rild, vendor_sensors_prop)
+set_prop(rild, vendor_deviceid_prop)
+set_prop(rild, vendor_sno_prop)
+
+# Silence default_prop denials (neverallow prevents allow)
+dontaudit rild default_prop:file read;
