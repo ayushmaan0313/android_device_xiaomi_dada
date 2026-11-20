@@ -30,10 +30,9 @@ AB_OTA_PARTITIONS += \
     vendor_boot \
     vendor_dlkm
 
-# API levels: the device launched with board API 202404; new genfs labels are
-# authored against the frozen 202504 vendor policy API.
+# API levels: the device launched with board API 202404. The genfs labels
+# follow the platform's board API (202604 on Android 17), the minimum allowed.
 BOARD_SHIPPING_API_LEVEL := 202404
-BOARD_GENFS_LABELS_VERSION := 202504
 
 # Architecture
 TARGET_ARCH := arm64
