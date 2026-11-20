@@ -636,8 +636,10 @@ vendor/lib64/android.hardware.sensors-V2-ndk.so;MAKE_COPY_RULE_ONLY|c3d802de21d3
 
 # FM
 vendor/lib64/hw/vendor.qti.hardware.fm-impl.so|f3f965015b1fb15f484337080ee24dda1d7199fe
-vendor/lib64/vendor.qti.hardware.fm@1.0.so|888f41907ef4d1def02cc3c2300430656a0171cb
-vendor/lib64/vendor.qti.hardware.fm-V1-ndk.so|7092c704a1f9f94b7a28eafd45079d3ee11cc5f4
+# Frozen interface (AIDL V1 / HIDL 1.0): built from vendor/aospa/interfaces
+#vendor/lib64/vendor.qti.hardware.fm@1.0.so|888f41907ef4d1def02cc3c2300430656a0171cb
+# Frozen interface (AIDL V1 / HIDL 1.0): built from vendor/aospa/interfaces
+#vendor/lib64/vendor.qti.hardware.fm-V1-ndk.so|7092c704a1f9f94b7a28eafd45079d3ee11cc5f4
 
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper-service-qti|50c63b7bbc67973f0f95244e44365f22edcaa5e4
