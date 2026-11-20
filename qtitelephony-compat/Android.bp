@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: 2025 The LineageOS Project
+// SPDX-FileCopyrightText: The PenguinOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Declares the protected broadcasts the stock QtiTelephony and ims APKs send.
+android_app {
+    name: "QtiTelephonyCompat",
+    sdk_version: "current",
+    system_ext_specific: true,
+}
