@@ -200,3 +200,6 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
 # Proprietary files
 include vendor/xiaomi/dada/BoardConfigVendor.mk
+
+# MIUI Camera
+include device/xiaomi/dada-miuicamera/BoardConfig.mk

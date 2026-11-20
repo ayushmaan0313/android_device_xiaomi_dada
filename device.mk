@@ -118,5 +118,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/default-permissions/dada-default-permissions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/default-permissions/dada-default-permissions.xml
 
+# MIUI Camera (HyperOS OS4.0.7.0 MiuiCamera 6.7 with the AxionOS patches)
+$(call inherit-product, device/xiaomi/dada-miuicamera/device.mk)
+
 # Proprietary files (HyperOS OS4.0.7.0)
 $(call inherit-product, vendor/xiaomi/dada/dada-vendor.mk)
