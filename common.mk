@@ -295,6 +295,11 @@ PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 
 # USB
+# Stock leaves UVC (USB webcam) off. The QTI USB product makefile sets
+# ro.usb.uvc.enabled=true; removing it gives the gadget HAL's default, false.
+PRODUCT_VENDOR_PROPERTY_BLACKLIST += \
+    ro.usb.uvc.enabled
+
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti \
