@@ -70,7 +70,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # sun platform stack (audio, display, media, perf, telephony, GPS, WFD); the
 # AOSPA vendor/qcom/common blob sets target older platforms (display/media 5.10,
 # adreno s), so only the components without overlapping blobs stay.
-TARGET_COMMON_QTI_COMPONENTS :=     bt     overlay     usb     wlan
+TARGET_COMMON_QTI_COMPONENTS := \
+    bt \
+    overlay \
+    usb
+
+# Wi-Fi: the QTI wlan component without its old-platform blobs
+$(call inherit-product, $(LOCAL_PATH)/wifi.mk)
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
