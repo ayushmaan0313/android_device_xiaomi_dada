@@ -5,10 +5,10 @@
 #
 # Platform setup ported from the AxionOS sm8750-common tree (common.mk). Left
 # out for AOSPA: hardware/qcom-caf/common (device/qcom/common covers it), the
-# Android 16 shims (libcxx_shim, libdmabufheap_shim, extphonelib_os4), LineageOS
-# vendor variants nothing links (libtinyalsav2, libalsautilsv2, libmediautils_vendor,
-# ANT+ HIDL), names nothing defines (thermal-service.qti) and the vendor_ramdisk
-# bionic overrides (Android 16 prebuilts). Deferred to the feature phase:
+# Android 16 shims (libcxx_shim, libdmabufheap_shim, extphonelib_os4), the vendor
+# variants the stock blobs already ship (libtinyalsav2, libalsautilsv2,
+# libmediautils_vendor) and the vendor_ramdisk bionic overrides (Android 16
+# prebuilts). Deferred to the feature phase:
 # LineageOS health/powershare (bypass charging), LunarisDolby, XiaomiParts.
 
 COMMON_PATH := device/xiaomi/dada/common
@@ -22,6 +22,10 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+
+# ANT+
+PRODUCT_PACKAGES += \
+    com.dsi.ant@1.0.vendor
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -289,6 +293,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.telephony.mbms.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.mbms.xml \
     frameworks/native/data/etc/android.software.sip.voip.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.sip.voip.xml
+
+# Thermal: QTI thermal HAL (as on stock). The QTI Bluetooth HAL waits for
+# IThermal/default while it brings the controller up.
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
 
 # Update engine client (debug builds)
 PRODUCT_PACKAGES_DEBUG += \
