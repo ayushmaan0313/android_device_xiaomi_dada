@@ -5,3 +5,13 @@
 
 soong_namespace {
 }
+
+// CneApp loads its JNI library from the app directory; as on stock, it is a
+// symlink to the vendor copy (built from core-utils-vendor/fwk-detect).
+install_symlink {
+    name: "CneApp.libvndfwk_detect_jni.qti_vendor_symlink",
+    vendor: true,
+    installed_location: "app/CneApp/lib/arm64/libvndfwk_detect_jni.qti_vendor.so",
+    symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so",
+    required: ["libvndfwk_detect_jni.qti_vendor"],
+}

@@ -300,7 +300,7 @@ odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml|8eee89d1f3
 vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so|702db265815621008962e69f268093cdd77340c4
 
 # CNE
-vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_symlink|7df03d6371feed5cab03c6672b5dd5b8d1755bea
+vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink|7df03d6371feed5cab03c6672b5dd5b8d1755bea
 vendor/bin/cnd|d9290000d27e3d9a8a86d8e9dc0069bc8e590dd4
 vendor/etc/cne/mwqem.conf|c42ad47b34b511075e5dfb9047d32f881fe0c159
 vendor/etc/cne/profileMwqem.xml|ef52d76885b2f5802689dd23d412054f818da28e
