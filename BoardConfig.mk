@@ -151,3 +151,6 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 # lib_driver_cmd_qcwcn by its full Soong path. Only what it does not set:
 CONFIG_IEEE80211AX := true
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
+
+# Proprietary files
+include vendor/xiaomi/dada/BoardConfigVendor.mk
