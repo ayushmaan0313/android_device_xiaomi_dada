@@ -119,7 +119,9 @@ $(call soong_config_set,qtidisplay,panel_dimensions_in_tenth_mm,true)
 
 # Xiaomi display features (dual ambient light sensors, CWB) and the stock
 # allocator, which shares the stock camera stack's private gralloc ABI.
-$(call soong_config_set,xiaomi_display,cwb_notify_sensor,true)
+# Signal the sensor hub on every frame so the under-display light sensor can
+# sample (display-core xiaomi_rgb_notifier, needs vendor.display.enable_cwb_notify_sensor=1).
+$(call soong_config_set,qtidisplay,xiaomi_rgb_notifier,true)
 $(call soong_config_set,xiaomi_display,dual_als_fusion,true)
 $(call soong_config_set,qtidisplay,prebuilt_allocator,true)
 
