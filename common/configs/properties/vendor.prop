@@ -273,3 +273,6 @@ persist.vendor.audio.fluence.voicerec=false
 persist.vendor.audio.fluence.speaker=true
 persist.vendor.audio.call.tx.ns=true
 ro.vendor.audio.algorithm.support=Fluence
+
+# Camera: room for Xiaomi's large result metadata (cameraserver result FMQ)
+ro.camera.resultFmqSize=4194304
