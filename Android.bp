@@ -4,6 +4,9 @@
 //
 
 soong_namespace {
+    imports: [
+        "hardware/xiaomi",
+    ],
 }
 
 // CneApp loads its JNI library from the app directory; as on stock, it is a
