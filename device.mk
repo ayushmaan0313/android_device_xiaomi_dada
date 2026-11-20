@@ -75,6 +75,9 @@ TARGET_COMMON_QTI_COMPONENTS := \
     overlay \
     usb
 
+# Display: the QTI display component without its old-platform blobs
+$(call inherit-product, $(LOCAL_PATH)/display.mk)
+
 # Wi-Fi: the QTI wlan component without its old-platform blobs
 $(call inherit-product, $(LOCAL_PATH)/wifi.mk)
 

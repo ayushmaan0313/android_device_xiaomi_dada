@@ -45,11 +45,9 @@ def lib_fixup_qcc_partition(lib: str, partition: str, *args, **kwargs):
 
 common_lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
-    (
-        'libc++_shared',
-        'libmialgo',
-        'libaudioserviceexampleimpl',
-    ): lib_fixup_remove,
+    # libc++_shared and libmialgo ship as blob modules, so their users keep them
+    # in shared_libs (Soong's prebuilt ELF check needs every DT_NEEDED there).
+    'libaudioserviceexampleimpl': lib_fixup_remove,
     (
         'vendor.qti.qccsyshal_aidl-V1-ndk',
         'vendor.qti.qccvndhal_aidl-V1-ndk',
