@@ -146,6 +146,19 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     android.hardware.health-service.qti_recovery
 
+# Charging control (Lineage health HAL from vendor/aospa/interfaces/health)
+# The MCA charge interface takes "<client> <stage> <value>" votes. Voting the buck
+# charging stage off keeps the charger input on: the charger powers the phone and the
+# battery current holds at 0 (true bypass). soc_limit cut the input instead.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/xm_power/charger/charge_interface/charge_enable)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,bypass buck 1)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,bypass buck 0)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
+
+PRODUCT_PACKAGES +=     vendor.lineage.health-service.default     vendor.lineage.health-service.xiaomi.rc
+
 # Hypsys
 PRODUCT_PACKAGES += \
     xiaomi.system.hypsys.common-service
