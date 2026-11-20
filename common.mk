@@ -278,8 +278,8 @@ PRODUCT_PACKAGES += \
     imssettings \
     ImsDataChannelService
 
+# telephony-ext is already a boot jar in vendor/aospa (aospa-target.mk).
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
     xiaomi-telephony-stub
 
 PRODUCT_COPY_FILES += \
