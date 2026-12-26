@@ -4,6 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- The padding on the top of the status bar. -->
+    <!-- Stock HyperOS OS4.0.8.0.XOCEUXM portrait status bar top/bottom padding inside 140px bar. -->
     <dimen name="status_bar_padding_top">26px</dimen>
+    <dimen name="status_bar_padding_bottom">20px</dimen>
 </resources>

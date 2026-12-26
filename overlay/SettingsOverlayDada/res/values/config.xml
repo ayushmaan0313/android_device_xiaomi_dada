@@ -17,4 +17,9 @@
     <bool name="config_face_enroll_hal_owns_camera">true</bool>
     <integer name="face_preview_width">2448</integer>
     <integer name="face_preview_height">2448</integer>
+
+    <!-- Maintainer shown on the hardware info page of unofficial builds. -->
+    <string name="build_maintainer_summary" translatable="false">Ayu</string>
+    <!-- Do not show a Support button until a donation link is set. -->
+    <string name="build_maintainer_donate_url" translatable="false"></string>
 </resources>

@@ -4,9 +4,30 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Adjust the icon padding in status bar for rounded corners. -->
+    <!-- Status bar padding calibrated for 1200x2670 @ 520dpi (rounded corner 134px, cutout y=25..97px) -->
+    <dimen name="status_bar_padding_start">4dp</dimen>
+    <dimen name="status_bar_padding_end">4dp</dimen>
+    <dimen name="status_bar_header_height_keyguard">@*android:dimen/status_bar_height</dimen>
     <dimen name="rounded_corner_content_padding">69px</dimen>
 
     <!-- Physical size of a display pixel in microns, used to size the UDFPS icon. -->
     <item name="pixel_pitch" format="float" type="dimen">55.2</item>
+
+    <!-- Keyguard unlock indication bottom margin -->
+    <dimen name="keyguard_indication_margin_bottom">11dp</dimen>
+
+    <!-- Quick Settings and Shade margins/padding calibrated for 369dp logical width -->
+    <dimen name="notification_side_paddings">16dp</dimen>
+    <dimen name="qs_horizontal_margin">16dp</dimen>
+    <dimen name="qqs_layout_margin_top">12dp</dimen>
+    <dimen name="qs_panel_padding_top">64dp</dimen>
+    <dimen name="qs_panel_padding">16dp</dimen>
+    <dimen name="qs_tile_margin_horizontal">6dp</dimen>
+    <dimen name="qs_tile_margin_vertical">6dp</dimen>
+    <dimen name="qs_footer_padding">16dp</dimen>
+
+    <!-- Lunaris AxQS default spacing calibrated for 369dp logical width -->
+    <integer name="ax_qs_default_tile_gap">14</integer>
+    <integer name="ax_qs_default_side_padding">16</integer>
+    <integer name="ax_qs_default_top_padding">4</integer>
 </resources>

@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+
+<displayConfiguration>
+    <!-- Global Brightness-Nit mapping -->
+    <screenBrightnessMap>
+        <point>
+            <value>0.000854597</value>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.749847393</value>
+            <nits>1800.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>3200.0</nits>
+        </point>
+    </screenBrightnessMap>
+
+    <!-- root node for HBM-->
+    <highBrightnessMode enabled="true">
+        <!-- Transition point brightness from normal to HBM mode -->
+        <transitionPoint>0.249963433</transitionPoint>
+        <!-- Minimum lux to enter HBM -->
+        <minimumLux>4475</minimumLux>
+        <!-- Time limitation for HBM-->
+        <timing>
+            <timeWindowSecs>0</timeWindowSecs>
+            <timeMaxSecs>0</timeMaxSecs>
+            <timeMinSecs>0</timeMinSecs>
+        </timing>
+        <!-- Thermal limitation for HBM -->
+        <thermalStatusLimit>critical</thermalStatusLimit>
+        <!-- Low power mode limitation for HBM -->
+        <allowInLowPowerMode>true</allowInLowPowerMode>
+        <minimumHdrPercentOfScreen>0.05</minimumHdrPercentOfScreen>
+        <!-- Physically bounded HDR headroom curve to avoid indoor highlight blowout -->
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.0</sdrNits>
+                <hdrRatio>2.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>40.0</sdrNits>
+                <hdrRatio>2.8</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>100.0</sdrNits>
+                <hdrRatio>3.0</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>250.0</sdrNits>
+                <hdrRatio>3.2</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>450.0</sdrNits>
+                <hdrRatio>2.8</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>600.0</sdrNits>
+                <hdrRatio>2.4</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>900.0</sdrNits>
+                <hdrRatio>1.8</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>1200.0</sdrNits>
+                <hdrRatio>1.5</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>1800.0</sdrNits>
+                <hdrRatio>1.2</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>3200.0</sdrNits>
+                <hdrRatio>1.0</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
+    </highBrightnessMode>
+
+    <hdrBrightnessConfig>
+        <brightnessMap>
+            <point>
+                <first>50</first>
+                <second>0.25</second>
+            </point>
+            <point>
+                <first>300</first>
+                <second>0.35</second>
+            </point>
+            <point>
+                <first>1000</first>
+                <second>0.55</second>
+            </point>
+            <point>
+                <first>3000</first>
+                <second>0.80</second>
+            </point>
+        </brightnessMap>
+        <brightnessIncreaseDebounceMillis>500</brightnessIncreaseDebounceMillis>
+        <screenBrightnessRampIncrease>0.25</screenBrightnessRampIncrease>
+        <brightnessDecreaseDebounceMillis>3000</brightnessDecreaseDebounceMillis>
+        <screenBrightnessRampDecrease>0.15</screenBrightnessRampDecrease>
+        <minimumHdrPercentOfScreenForNbm>0.05</minimumHdrPercentOfScreenForNbm>
+        <minimumHdrPercentOfScreenForHbm>0.35</minimumHdrPercentOfScreenForHbm>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+        <sdrHdrRatioMap>
+            <point>
+                <first>2.0</first>
+                <second>2.5</second>
+            </point>
+            <point>
+                <first>40.0</first>
+                <second>2.8</second>
+            </point>
+            <point>
+                <first>100.0</first>
+                <second>3.0</second>
+            </point>
+            <point>
+                <first>250.0</first>
+                <second>3.2</second>
+            </point>
+            <point>
+                <first>450.0</first>
+                <second>2.8</second>
+            </point>
+            <point>
+                <first>600.0</first>
+                <second>2.4</second>
+            </point>
+            <point>
+                <first>900.0</first>
+                <second>1.8</second>
+            </point>
+            <point>
+                <first>1200.0</first>
+                <second>1.5</second>
+            </point>
+            <point>
+                <first>1800.0</first>
+                <second>1.2</second>
+            </point>
+            <point>
+                <first>3200.0</first>
+                <second>1.0</second>
+            </point>
+        </sdrHdrRatioMap>
+    </hdrBrightnessConfig>
+
+    <ambientLightHorizonLong>1500</ambientLightHorizonLong>
+    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+</displayConfiguration>

@@ -16,10 +16,7 @@ TARGET_SCREEN_DENSITY := 520
 $(call soong_config_set,qtidisplay,panel_dimensions_in_tenth_mm,true)
 $(call soong_config_set,qtidisplay,xiaomi_rgb_notifier,true)
 
-# Kernel
-TARGET_KERNEL_CONFIG += vendor/xiaomi/dada.config
-TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_DADA_DTB=y
-TARGET_MERGE_DTBOS_WILDCARD := dada-sm8750-overlay
+# Kernel (tarostream-6.12.121 prebuilt)
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop

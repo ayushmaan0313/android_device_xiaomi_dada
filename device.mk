@@ -56,6 +56,11 @@ PRODUCT_PACKAGES += \
     SettingsOverlayDada \
     SystemUIOverlayDada
 
+# Calibrated display configuration (HDR brightness limits and SDR-to-HDR headroom)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/displayconfig/display_id_4630946682710401939.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630946682710401939.xml \
+    $(LOCAL_PATH)/configs/displayconfig/display_id_4630947212918452371.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947212918452371.xml
+
 # PowerShare
 PRODUCT_PACKAGES += \
     vendor.lineage.powershare-service.xiaomi

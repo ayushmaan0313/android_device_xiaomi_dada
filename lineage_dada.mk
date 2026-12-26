@@ -7,30 +7,23 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# GApps build (WITH_GMS=true): MindTheGapps (vendor/gapps) built in, named
-# lineage-<version>-<date>-UNOFFICIAL-GAPPS-dada. The build ID must be set before
-# Lineage's config, which derives the version from it.
-ifeq ($(WITH_GMS),true)
-TARGET_UNOFFICIAL_BUILD_ID := GAPPS
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
-# Its makefiles add $(LOCAL_PATH) as their namespace, which inherit-product doesn't set.
-PRODUCT_SOONG_NAMESPACES += \
-    vendor/gapps/arm64 \
-    vendor/gapps/common
-endif
+# Lunaris AOSP flags
+WITH_GMS := true
+TARGET_CUSTOM_UDFPS := true
+USE_REALITY_ENGINE := true
+BYPASS_CHARGE_SUPPORTED := true
+TARGET_OPTIMIZED_DEXOPT := true
+SURFACE_FLINGER_BOOST := true
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
-# Inherit some common Lineage stuff.
+# Inherit some common Lineage / Lunaris stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit from dada device
 $(call inherit-product, device/xiaomi/dada/device.mk)
 
-# The APEX-Foundry kernel enables CONFIG_SYSVIPC (needed by the container
-# patches in the v1.4 port). Kernel FCM 202404 requires it to be off, which
-# makes ota_from_target_files refuse to package the build:
-#   No compatible kernel requirement found (kernel FCM version = 202404)
-# Keep the feature and skip the kernel requirement check, as the emulator and
-# trusty products do.
+# tarostream-6.12.121 enables CONFIG_SYSVIPC (DroidSpaces containers)
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 PRODUCT_NAME := lineage_dada
@@ -43,8 +36,7 @@ PRODUCT_SYSTEM_NAME := dada_eea
 PRODUCT_SYSTEM_DEVICE := dada
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="dada_eea-user 17 CP2A.260605.016 OS4.0.8.0.XOCEUXM release-keys" \
-    BuildFingerprint=Xiaomi/dada_eea/dada:17/CP2A.260605.016/OS4.0.8.0.XOCEUXM:user/release-keys \
+    BuildDesc="dada_eea-user 16 BP4A.251205.006 OS4.0.8.0.XOCEUXM release-keys" \
     DeviceName=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 

@@ -366,8 +366,8 @@
         <item>0</item>
     </integer-array>
 
-    <!-- Always-on display: the panel supports DDIC auto refresh down to 1 Hz. -->
-    <bool name="config_dozeAlwaysOnEnabled">true</bool>
+    <!-- Always-on display: available in Settings, off by default so doze lock is not forced on. -->
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
 
     <!-- The default refresh rate for a given device. 0 means the value of
          config_defaultPeakRefreshRate is used. -->
@@ -377,11 +377,99 @@
          60/90/120 Hz plus DDIC LTPO auto down to 1 Hz. -->
     <integer name="config_defaultPeakRefreshRate">120</integer>
 
+    <!-- Adaptive Tone / Display White Balance calibrated from panel TrueTone LUT -->
+    <bool name="config_displayWhiteBalanceAvailable">true</bool>
+    <bool name="config_displayWhiteBalanceEnabledDefault">true</bool>
+    <string name="config_displayWhiteBalanceColorTemperatureSensorName" translatable="false">xiaomi.sensor.dual_cct</string>
+    <integer name="config_displayWhiteBalanceColorTemperatureMin">4800</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureMax">7200</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureDefault">6500</integer>
+    <integer name="config_displayWhiteBalanceTransitionTime">2000</integer>
+    <integer name="config_displayWhiteBalanceTransitionTimeIncrease">1500</integer>
+    <integer name="config_displayWhiteBalanceTransitionTimeDecrease">3000</integer>
+    <integer-array name="config_displayWhiteBalanceDisplayRangeMinimums">
+        <item>0</item>
+    </integer-array>
+    <integer-array name="config_displayWhiteBalanceDisplaySteps">
+        <item>25</item>
+    </integer-array>
+    <integer name="config_displayWhiteBalanceBrightnessSensorRate">500</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureSensorRate">1000</integer>
+    <integer name="config_displayWhiteBalanceColorTemperatureFilterHorizon">15000</integer>
+    <integer name="config_displayWhiteBalanceIncreaseDebounce">8000</integer>
+    <integer name="config_displayWhiteBalanceDecreaseDebounce">8000</integer>
+    <array name="config_displayWhiteBalanceBaseThresholds">
+        <item>0.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceIncreaseThresholds">
+        <item>0.12</item>
+    </array>
+    <array name="config_displayWhiteBalanceDecreaseThresholds">
+        <item>0.12</item>
+    </array>
+    <array name="config_displayWhiteBalanceLowLightAmbientBrightnesses">
+        <item>5.0</item>
+        <item>50.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceLowLightAmbientBiases">
+        <item>1.0</item>
+        <item>0.0</item>
+    </array>
+    <item name="config_displayWhiteBalanceLowLightAmbientColorTemperature" format="float" type="dimen">5700.0</item>
+    <array name="config_displayWhiteBalanceAmbientColorTemperatures">
+        <item>2500.0</item>
+        <item>2700.0</item>
+        <item>3200.0</item>
+        <item>4000.0</item>
+        <item>5000.0</item>
+        <item>6500.0</item>
+        <item>8000.0</item>
+        <item>15000.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceDisplayColorTemperatures">
+        <item>5410.0</item>
+        <item>5465.0</item>
+        <item>5576.0</item>
+        <item>5711.0</item>
+        <item>5938.0</item>
+        <item>6500.0</item>
+        <item>6725.0</item>
+        <item>7145.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceStrongAmbientColorTemperatures">
+        <item>2500.0</item>
+        <item>2700.0</item>
+        <item>3200.0</item>
+        <item>4000.0</item>
+        <item>5000.0</item>
+        <item>6500.0</item>
+        <item>8000.0</item>
+        <item>15000.0</item>
+    </array>
+    <array name="config_displayWhiteBalanceStrongDisplayColorTemperatures">
+        <item>4955.0</item>
+        <item>5150.0</item>
+        <item>5335.0</item>
+        <item>5678.0</item>
+        <item>5894.0</item>
+        <item>6500.0</item>
+        <item>6802.0</item>
+        <item>7145.0</item>
+    </array>
+
     <!-- The bounding path of the cutout region of the main built-in display. -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,25 C -19.882,25 -36,41.118 -36,61 C -36,80.882 -19.882,97 0,97 C 19.882,97 36,80.882 36,61 C 36,41.118 19.882,25 0,25 Z</string>
 
     <!-- Shutdown if the battery temperature exceeds (this value * 0.1) Celsius. -->
     <integer name="config_shutdownBatteryTemperature">580</integer>
+
+    <!-- Enable ambient / AOD display burn-in protection -->
+    <bool name="config_enableBurnInProtection">true</bool>
+    <integer name="config_burnInProtectionMaxRadius">-1</integer>
+    <integer name="config_burnInProtectionMinHorizontalOffset">-8</integer>
+    <integer name="config_burnInProtectionMaxHorizontalOffset">8</integer>
+    <integer name="config_burnInProtectionMinVerticalOffset">-8</integer>
+    <integer name="config_burnInProtectionMaxVerticalOffset">8</integer>
 
     <!-- Number of physical SIM slots on the device. -->
     <integer name="config_num_physical_slots">2</integer>

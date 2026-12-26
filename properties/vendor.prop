@@ -1,5 +1,6 @@
 # Camera
 persist.vendor.camera.privapp.list=com.android.camera
+ro.camera.resultFmqSize=4194304
 
 # Fingerprint
 persist.vendor.qfp=true

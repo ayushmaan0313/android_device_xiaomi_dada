@@ -18,8 +18,9 @@ persist.sys.miui.camera.quickcamera.supported=true
 ro.vendor.dynamiccamera.ability_level=2
 
 # Display
-debug.sf.set_idle_timer_ms=300
-ro.surface_flinger.set_idle_timer_ms=300
+debug.sf.set_idle_timer_ms=1000
+ro.surface_flinger.set_idle_timer_ms=1000
+ro.vendor.display.update_dbi_by_temperature=true
 vendor.display.antiaging_service_retry_wait_time=10
 vendor.display.demura_long_timer=600000
 vendor.display.demura_primary_panel_override_high=19064576
@@ -32,9 +33,9 @@ vendor.display.disable_3d_adaptive_tm=1
 vendor.display.enable_cwb_notify_sensor=1
 vendor.display.enable_antiaging=1
 vendor.display.enable_demura=1
-vendor.display.enable_hdr10_gpu_target=0
+vendor.display.enable_hdr10_gpu_target=1
 vendor.display.enable_spr=1
-vendor.display.force_tonemapping=1
+vendor.display.force_tonemapping=0
 
 # Fingerprint
 persist.vendor.fingerprint.sensor_location=600|2036|82
@@ -43,6 +44,10 @@ persist.vendor.fingerprint.type=udfps
 # Sensors
 ro.vendor.proxcal.factor=3.0
 ro.vendor.sensor.maxbrightness=2731
+
+# Thermal
+persist.vendor.thermal.shutdown.bcl=true
+persist.vendor.tracking.dfs=true
 
 # USB
 vendor.usb.product_string=Xiaomi 15
